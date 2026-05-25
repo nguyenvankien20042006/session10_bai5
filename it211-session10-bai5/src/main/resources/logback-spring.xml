@@ -1,0 +1,51 @@
+<configuration>
+
+    <!-- ===================== -->
+    <!-- Pattern JSON -->
+    <!-- ===================== -->
+    <property name="LOG_PATTERN"
+              value='{"timestamp":"%d{yyyy-MM-dd HH:mm:ss}",
+                      "level":"%level",
+                      "thread":"%thread",
+                      "logger":"%logger{36}",
+                      "requestId":"%X{requestId}",
+                      "message":"%msg"}%n'/>
+
+    <!-- ===================== -->
+    <!-- APPENDER FILE -->
+    <!-- ===================== -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+        <!-- file hiện tại -->
+        <file>logs/app.log</file>
+
+        <!-- rolling strategy -->
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+            <!-- file sau khi rotate -->
+            <fileNamePattern>logs/app.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+
+            <!-- giới hạn mỗi file -->
+            <maxFileSize>100MB</maxFileSize>
+
+            <!-- giữ log -->
+            <maxHistory>30</maxHistory>
+
+            <totalSizeCap>2GB</totalSizeCap>
+
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>${LOG_PATTERN}</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- ===================== -->
+    <!-- ROOT LOGGER -->
+    <!-- ===================== -->
+    <root level="INFO">
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>
